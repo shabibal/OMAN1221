@@ -1,0 +1,169 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>منصة همّة التعليمية</title>
+    <link rel="stylesheet" href="css/style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+
+    <!-- Theme Toggle Button -->
+    <button id="theme-toggle"><i class="fas fa-moon"></i></button>
+
+    <!-- Main Header (Hidden by default) -->
+    <header id="main-header" class="hidden">
+        <div class="container">
+            <h1><i class="fas fa-graduation-cap"></i> منصة همّة</h1>
+            <nav>
+                <a href="#" id="dashboard-link"><i class="fas fa-home"></i> لوحة التحكم</a>
+                <a href="#" id="logout-btn"><i class="fas fa-sign-out-alt"></i> تسجيل الخروج</a>
+            </nav>
+        </div>
+    </header>
+
+    <main class="container">
+        <!-- Authentication Page (Login/Register) -->
+        <section id="auth-page">
+            <div class="form-container">
+                <!-- Login Form -->
+                <div id="login-section">
+                    <h2>مرحباً بعودتك</h2>
+                    <p class="subtitle">سجل دخول إلى حسابك للبدء</p>
+                    <form id="login-form">
+                        <div class="input-group">
+                            <i class="fas fa-envelope"></i>
+                            <input type="email" id="login-email" placeholder="البريد الإلكتروني" required>
+                        </div>
+                        <div class="input-group">
+                            <i class="fas fa-lock"></i>
+                            <input type="password" id="login-password" placeholder="كلمة المرور" required>
+                        </div>
+                        <button type="submit" class="btn-primary"><i class="fas fa-sign-in-alt"></i> دخول</button>
+                    </form>
+                    <p>ليس لديك حساب؟ <a href="#" id="show-register">إنشاء حساب جديد</a></p>
+                    <div class="demo-accounts">
+                        <p>حسابات تجريبية:</p>
+                        <p><strong>معلم:</strong> teacher@demo.com | password</p>
+                        <p><strong>طالب:</strong> student@demo.com | password</p>
+                    </div>
+                </div>
+
+                <!-- Register Form -->
+                <div id="register-section" class="hidden">
+                    <h2>إنشاء حساب جديد</h2>
+                    <p class="subtitle">انضم إلى مجتمعنا التعليمي</p>
+                    <form id="register-form">
+                        <div class="input-group">
+                            <i class="fas fa-user"></i>
+                            <input type="text" id="register-name" placeholder="الاسم الكامل" required>
+                        </div>
+                        <div class="input-group">
+                            <i class="fas fa-envelope"></i>
+                            <input type="email" id="register-email" placeholder="البريد الإلكتروني" required>
+                        </div>
+                        <div class="input-group">
+                            <i class="fas fa-lock"></i>
+                            <input type="password" id="register-password" placeholder="كلمة المرور" required>
+                        </div>
+                        <select id="register-role" required>
+                            <option value="">اختر دورك</option>
+                            <option value="student">طالب</option>
+                            <option value="teacher">معلم</option>
+                        </select>
+                        <button type="submit" class="btn-primary"><i class="fas fa-user-plus"></i> إنشاء حساب</button>
+                    </form>
+                    <p>لديك حساب بالفعل؟ <a href="#" id="show-login">تسجيل الدخول</a></p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Dashboard Page (for both roles) -->
+        <section id="dashboard-page" class="dashboard-page hidden">
+            <h2>لوحة التحكم، <span id="user-name"></span></h2>
+            
+            <!-- Teacher View -->
+            <div id="teacher-view">
+                <div class="stats-grid">
+                    <div class="stat-card"><i class="fas fa-book"></i><h3 id="courses-count">0</h3><p>مادة</p></div>
+                    <div class="stat-card"><i class="fas fa-file-alt"></i><h3 id="files-count">0</h3><p>ملف</p></div>
+                    <div class="stat-card"><i class="fas fa-bullhorn"></i><h3 id="announcements-count">0</h3><p>إعلان</p></div>
+                </div>
+                <div class="action-grid">
+                    <div class="card">
+                        <h3><i class="fas fa-plus-circle"></i> إنشاء مادة جديدة</h3>
+                        <form id="create-course-form">
+                            <input type="text" id="course-name" placeholder="اسم المادة" required>
+                            <button type="submit" class="btn-secondary">إنشاء</button>
+                        </form>
+                    </div>
+                    <div class="card">
+                        <h3><i class="fas fa-cloud-upload-alt"></i> رفع محتوى</h3>
+                        <div id="dropzone" class="dropzone">
+                            <i class="fas fa-cloud-upload-alt fa-2x"></i>
+                            <p>اسحب وأفلت الملفات هنا، أو <label for="file-input" class="link-style">اختر من جهازك</label></p>
+                            <input type="file" id="file-input" multiple accept="image/*, .pdf, .doc, .docx, .ppt, .pptx, .zip">
+                        </div>
+                    </div>
+                    <div class="card">
+                        <h3><i class="fas fa-bullhorn"></i> نشر إعلان</h3>
+                        <form id="announcement-form">
+                            <select id="announcement-course" required><option value="">اختر المادة</option></select>
+                            <input type="text" id="announcement-title" placeholder="عنوان الإعلان" required>
+                            <div class="editor-toolbar">
+                                <button type="button" id="bold-btn"><i class="fas fa-bold"></i></button>
+                                <button type="button" id="italic-btn"><i class="fas fa-italic"></i></button>
+                                <button type="button" id="list-btn"><i class="fas fa-list-ul"></i></button>
+                            </div>
+                            <div id="announcement-content" contenteditable="true" placeholder="اكتب محتوى الإعلان هنا..."></div>
+                            <button type="submit" class="btn-secondary">نشر</button>
+                        </form>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Student View -->
+            <div id="student-view" class="hidden">
+                <div class="card">
+                    <h3><i class="fas fa-book-open"></i> موادي الدراسية</h3>
+                    <div id="student-courses-list" class="courses-grid">
+                        <!-- JS will populate this -->
+                    </div>
+                </div>
+                <div class="card">
+                    <h3><i class="fas fa-bell"></i> آخر الإعلانات</h3>
+                    <ul id="student-announcements-list">
+                        <!-- JS will populate this -->
+                    </ul>
+                </div>
+            </div>
+        </section>
+
+        <!-- Course Page (for both roles) -->
+        <section id="course-page" class="hidden">
+            <button id="back-to-dashboard" class="back-btn"><i class="fas fa-arrow-right"></i> العودة</button>
+            <div class="course-header">
+                <h2 id="course-title"></h2>
+            </div>
+            <div class="course-content-grid">
+                <div class="card">
+                    <h3><i class="fas fa-folder-open"></i> ملفات المادة</h3>
+                    <ul id="course-files-list">
+                        <!-- JS will populate this -->
+                    </ul>
+                </div>
+                <div class="card">
+                    <h3><i class="fas fa-bullhorn"></i> إعلانات المادة</h3>
+                    <ul id="course-announcements-list">
+                        <!-- JS will populate this -->
+                    </ul>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <script src="js/script.js"></script>
+</body>
+</html>
